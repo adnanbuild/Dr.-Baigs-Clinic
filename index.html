@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Baig's Clinic | Advanced Skin Care & Aesthetic Excellence</title>
+    <meta name="description" content="Premium dermatology and aesthetic clinic in Srinagar. Laser, Botox, PRP, and Hair Transplants.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    
+    <!-- Tailwind CSS (CDN for immediate deployment) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af35",
+                        "primary-light": "#f1d592",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#201d12",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 px-4 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto glass rounded-full px-6 py-3 flex items-center justify-between golden-glow">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl">spa</span>
+                <h1 class="font-serif text-xl font-bold tracking-tight text-slate-900">Dr. Baig's <span class="text-primary">Clinic</span></h1>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a class="nav-link hover:text-primary transition-colors" href="#about">About</a>
+                <a class="nav-link hover:text-primary transition-colors" href="#treatments">Treatments</a>
+                <a class="nav-link hover:text-primary transition-colors" href="#doctor">The Doctor</a>
+                <a class="nav-link hover:text-primary transition-colors" href="#gallery">Gallery</a>
+                <a class="nav-link hover:text-primary transition-colors" href="#contact">Contact</a>
+            </div>
+
+            <div class="hidden md:block">
+                <a href="#contact" class="bg-primary hover:bg-primary/90 text-background-dark px-6 py-2 rounded-full font-bold text-sm transition-all transform hover:scale-105 shadow-lg shadow-primary/20">
+                    Book Appointment
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-900">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-4 right-4 glass rounded-2xl p-6 flex-col gap-4 shadow-2xl md:hidden transform origin-top transition-all">
+            <a class="text-lg font-medium hover:text-primary" href="#about">About</a>
+            <a class="text-lg font-medium hover:text-primary" href="#treatments">Treatments</a>
+            <a class="text-lg font-medium hover:text-primary" href="#doctor">The Doctor</a>
+            <a class="text-lg font-medium hover:text-primary" href="#gallery">Gallery</a>
+            <a class="text-lg font-medium hover:text-primary" href="#contact">Contact</a>
+            <a href="#contact" class="bg-primary text-center text-background-dark px-6 py-3 rounded-xl font-bold mt-2">Book Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Overlay Gradient -->
+            <div class="absolute inset-0 bg-gradient-to-r from-background-light via-background-light/80 to-transparent z-10"></div>
+            <!-- Hero Image -->
+            <img class="w-full h-full object-cover animate-pan" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop" alt="Luxury skincare clinic interior">
+        </div>
+        
+        <div class="relative z-20 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+            <div class="space-y-8 fade-in-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                    </span>
+                    International Standard Dermatology
+                </div>
+                
+                <h2 class="font-serif text-5xl md:text-7xl font-bold leading-tight">
+                    Advanced Skin Care & <span class="text-gradient">Aesthetic Excellence</span>
+                </h2>
+                
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
+                    Experience world-class dermatological care and bespoke aesthetic treatments in the heart of Srinagar. We blend medical science with artistic precision.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="bg-primary text-background-dark px-8 py-4 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all hover:-translate-y-1">
+                        <span class="material-symbols-outlined">calendar_month</span>
+                        Book Appointment
+                    </a>
+                    <a href="https://wa.me/919906000000" target="_blank" class="glass border-primary/30 px-8 py-4 rounded-xl font-bold flex items-center gap-2 hover:bg-white transition-all hover:-translate-y-1">
+                        <span class="material-symbols-outlined text-green-600">chat</span>
+                        WhatsApp Consult
+                    </a>
+                </div>
+
+                <div class="flex gap-8 pt-8 border-t border-slate-200 dark:border-slate-800">
+                    <div>
+                        <p class="text-3xl font-bold text-slate-900 counter" data-target="15">0</p>
+                        <p class="text-sm text-slate-500">Years Experience</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-slate-900 counter" data-target="5000">0</p>
+                        <p class="text-sm text-slate-500">Happy Clients</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-slate-900">4.6</p>
+                        <div class="flex text-primary">
+                            <span class="material-symbols-outlined text-xs">star</span>
+                            <span class="material-symbols-outlined text-xs">star</span>
+                            <span class="material-symbols-outlined text-xs">star</span>
+                            <span class="material-symbols-outlined text-xs">star</span>
+                            <span class="material-symbols-outlined text-xs">star_half</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white dark:bg-background-dark/50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative scroll-reveal">
+                    <div class="absolute -top-4 -left-4 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+                    <img class="rounded-2xl shadow-2xl relative z-10 w-full aspect-[4/5] object-cover" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop" alt="Dermatologist analyzing skin">
+                    <div class="absolute -bottom-6 -right-6 glass p-6 rounded-2xl shadow-xl z-20 max-w-[240px] border-l-4 border-primary">
+                        <p class="font-serif italic text-slate-800 text-lg">"Your skin is the mirror of your health and confidence."</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-6 scroll-reveal delay-200">
+                    <h3 class="text-primary font-bold uppercase tracking-widest text-sm">About The Clinic</h3>
+                    <h4 class="font-serif text-4xl font-bold">Pioneering Aesthetic Care in Kashmir</h4>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Dr. Baig's Clinic is a premier destination for those seeking advanced dermatological solutions. Our facility is equipped with state-of-the-art FDA-approved technology to ensure the highest safety and efficacy for every treatment.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary bg-primary/10 p-1 rounded-full text-sm">check</span>
+                            <span>Personalized Treatment Plans based on genetic skin profiling.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary bg-primary/10 p-1 rounded-full text-sm">check</span>
+                            <span>Minimally invasive procedures with rapid recovery times.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary bg-primary/10 p-1 rounded-full text-sm">check</span>
+                            <span>Expertise in ethnic skin types and local climate-related concerns.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatments Grid -->
+    <section id="treatments" class="py-24 relative overflow-hidden bg-background-light">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <h3 class="text-primary font-bold uppercase tracking-widest text-sm">Premium Treatments</h3>
+                <h4 class="font-serif text-4xl font-bold mt-2">Our Aesthetic Portfolio</h4>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="treatment-card glass p-8 rounded-3xl group scroll-reveal delay-100">
+                    <div class="icon-box w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                        <span class="material-symbols-outlined text-3xl">auto_fix_high</span>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3">Anti-Aging Solutions</h5>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Botox, fillers, and thread lifts to restore your youthful radiance with natural-looking results.</p>
+                    <img class="w-full h-40 object-cover rounded-xl mb-4" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=2070&auto=format&fit=crop" alt="Anti-aging">
+                </div>
+
+                <!-- Card 2 -->
+                <div class="treatment-card glass p-8 rounded-3xl group scroll-reveal delay-200">
+                    <div class="icon-box w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                        <span class="material-symbols-outlined text-3xl">flare</span>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3">Laser Skin Therapy</h5>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Advanced laser technology for hair removal, scar reduction, and skin resurfacing.</p>
+                    <img class="w-full h-40 object-cover rounded-xl mb-4" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2080&auto=format&fit=crop" alt="Laser treatment">
+                </div>
+
+                <!-- Card 3 -->
+                <div class="treatment-card glass p-8 rounded-3xl group scroll-reveal delay-300">
+                    <div class="icon-box w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                        <span class="material-symbols-outlined text-3xl">face</span>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3">Hair Restoration</h5>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">FUE hair transplants and PRP therapies for natural, permanent hair regrowth.</p>
+                    <img class="w-full h-40 object-cover rounded-xl mb-4" src="https://images.unsplash.com/photo-1628891566416-56338b81387d?q=80&w=2070&auto=format&fit=crop" alt="Hair restoration">
+                </div>
+
+                <!-- Card 4 -->
+                <div class="treatment-card glass p-8 rounded-3xl group scroll-reveal delay-100">
+                    <div class="icon-box w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                        <span class="material-symbols-outlined text-3xl">water_drop</span>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3">PRP Treatment</h5>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Platelet-Rich Plasma therapy for skin rejuvenation and facial contouring.</p>
+                    <img class="w-full h-40 object-cover rounded-xl mb-4" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1887&auto=format&fit=crop" alt="PRP">
+                </div>
+
+                <!-- Card 5 -->
+                <div class="treatment-card glass p-8 rounded-3xl group scroll-reveal delay-200">
+                    <div class="icon-box w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                        <span class="material-symbols-outlined text-3xl">brush</span>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3">Dermal Fillers</h5>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Enhance facial volume and smooth out deep wrinkles with premium fillers.</p>
+                    <img class="w-full h-40 object-cover rounded-xl mb-4" src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=2070&auto=format&fit=crop" alt="Fillers">
+                </div>
+
+                <!-- Card 6 -->
+                <div class="treatment-card glass p-8 rounded-3xl group scroll-reveal delay-300">
+                    <div class="icon-box w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-background-dark transition-all duration-500">
+                        <span class="material-symbols-outlined text-3xl">opacity</span>
+                    </div>
+                    <h5 class="text-xl font-bold mb-3">Pigmentation</h5>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">Comprehensive treatment for melasma, sun spots, and uneven skin tone.</p>
+                    <img class="w-full h-40 object-cover rounded-xl mb-4" src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=2052&auto=format&fit=crop" alt="Pigmentation">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Profile -->
+    <section id="doctor" class="py-24 bg-background-dark text-slate-100 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 scroll-reveal">
+                    <h3 class="text-primary font-bold uppercase tracking-widest text-sm">Expert Dermatologist</h3>
+                    <h4 class="font-serif text-5xl font-bold">Meet Dr. Baig</h4>
+                    <p class="text-slate-400 leading-relaxed text-lg">
+                        With over 15 years of dedicated practice in clinical and aesthetic dermatology, Dr. Baig has established himself as a leader in skin health. His philosophy combines surgical precision with an eye for aesthetic harmony.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass-dark p-4 rounded-xl border border-primary/20">
+                            <h6 class="text-primary font-bold">MD, Dermatology</h6>
+                            <p class="text-xs text-slate-400">Board Certified Specialist</p>
+                        </div>
+                        <div class="glass-dark p-4 rounded-xl border border-primary/20">
+                            <h6 class="text-primary font-bold">Fellowship</h6>
+                            <p class="text-xs text-slate-400">Advanced Aesthetic Surgery</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary">verified</span>
+                            </div>
+                            <span class="text-sm">Ex-Senior Consultant at City Hospital</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary">public</span>
+                            </div>
+                            <span class="text-sm">International Member of Aesthetic Societies</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative scroll-reveal delay-200">
+                    <div class="aspect-square rounded-3xl overflow-hidden border-8 border-primary/10">
+                        <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=2070&auto=format&fit=crop" alt="Dr. Baig Portrait">
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 glass-dark p-8 rounded-2xl hidden lg:block border border-primary/20">
+                        <div class="flex gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary text-sm">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm">star</span>
+                            <span class="material-symbols-outlined text-primary text-sm">star</span>
+                        </div>
+                        <p class="text-sm font-medium">"Top-rated Aesthetic Physician"</p>
+                        <p class="text-xs text-slate-500 mt-1">Times Health Excellence Award</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h3 class="text-primary font-bold uppercase tracking-widest text-sm">The Journey</h3>
+                <h4 class="font-serif text-4xl font-bold mt-2">Your Path to Flawless Skin</h4>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative scroll-reveal delay-100">
+                <div class="hidden md:block absolute top-12 left-0 w-full h-px bg-primary/20 -z-10"></div>
+                
+                <div class="text-center space-y-4 group">
+                    <div class="w-16 h-16 bg-white border-2 border-primary rounded-full flex items-center justify-center mx-auto text-primary font-bold text-xl relative z-10 group-hover:bg-primary group-hover:text-white transition-colors duration-300">1</div>
+                    <h5 class="font-bold text-lg">Consultation</h5>
+                    <p class="text-sm text-slate-500">Initial meeting to understand your goals.</p>
+                </div>
+                <div class="text-center space-y-4 group">
+                    <div class="w-16 h-16 bg-white border-2 border-primary rounded-full flex items-center justify-center mx-auto text-primary font-bold text-xl relative z-10 group-hover:bg-primary group-hover:text-white transition-colors duration-300">2</div>
+                    <h5 class="font-bold text-lg">Skin Analysis</h5>
+                    <p class="text-sm text-slate-500">Digital profiling of your skin health.</p>
+                </div>
+                <div class="text-center space-y-4 group">
+                    <div class="w-16 h-16 bg-white border-2 border-primary rounded-full flex items-center justify-center mx-auto text-primary font-bold text-xl relative z-10 group-hover:bg-primary group-hover:text-white transition-colors duration-300">3</div>
+                    <h5 class="font-bold text-lg">Treatment</h5>
+                    <p class="text-sm text-slate-500">Expert execution using precision technology.</p>
+                </div>
+                <div class="text-center space-y-4 group">
+                    <div class="w-16 h-16 bg-white border-2 border-primary rounded-full flex items-center justify-center mx-auto text-primary font-bold text-xl relative z-10 group-hover:bg-primary group-hover:text-white transition-colors duration-300">4</div>
+                    <h5 class="font-bold text-lg">Results</h5>
+                    <p class="text-sm text-slate-500">Guided aftercare and transformation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-primary/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="flex flex-col items-center text-center space-y-4 p-6 hover:bg-white rounded-2xl transition-all duration-300 hover:shadow-xl scroll-reveal">
+                    <span class="material-symbols-outlined text-4xl text-primary">verified_user</span>
+                    <h6 class="font-bold text-lg">Certified Doctors</h6>
+                    <p class="text-xs text-slate-500">MD-qualified dermatology experts with global training.</p>
+                </div>
+                <div class="flex flex-col items-center text-center space-y-4 p-6 hover:bg-white rounded-2xl transition-all duration-300 hover:shadow-xl scroll-reveal delay-100">
+                    <span class="material-symbols-outlined text-4xl text-primary">biotech</span>
+                    <h6 class="font-bold text-lg">Modern Tech</h6>
+                    <p class="text-xs text-slate-500">Latest FDA-approved laser and clinical devices.</p>
+                </div>
+                <div class="flex flex-col items-center text-center space-y-4 p-6 hover:bg-white rounded-2xl transition-all duration-300 hover:shadow-xl scroll-reveal delay-200">
+                    <span class="material-symbols-outlined text-4xl text-primary">health_and_safety</span>
+                    <h6 class="font-bold text-lg">Safe Procedures</h6>
+                    <p class="text-xs text-slate-500">Strict medical protocols and hygiene standards.</p>
+                </div>
+                <div class="flex flex-col items-center text-center space-y-4 p-6 hover:bg-white rounded-2xl transition-all duration-300 hover:shadow-xl scroll-reveal delay-300">
+                    <span class="material-symbols-outlined text-4xl text-primary">volunteer_activism</span>
+                    <h6 class="font-bold text-lg">Personalized Care</h6>
+                    <p class="text-xs text-slate-500">Bespoke plans tailored to your unique skin profile.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-background-light">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h3 class="text-primary font-bold uppercase tracking-widest text-sm">Gallery</h3>
+                <h4 class="font-serif text-4xl font-bold mt-2">Real Results, Real People</h4>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 auto-rows-[200px]">
+                <div class="relative group overflow-hidden rounded-2xl scroll-reveal">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=2070" alt="Clinic lobby">
+                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl row-span-2 scroll-reveal delay-100">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=2052" alt="Face treatment">
+                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                         <span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl scroll-reveal delay-200">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?q=80&w=2070" alt="Equipment">
+                     <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                         <span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl md:col-span-2 scroll-reveal">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1609188076864-c35269136b09?q=80&w=2070" alt="Treatment room">
+                     <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                         <span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl scroll-reveal delay-100">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1551184451-76b479392607?q=80&w=2072" alt="Consultation">
+                     <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                         <span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-16 gap-6 scroll-reveal">
+                <div class="text-left">
+                    <h3 class="text-primary font-bold uppercase tracking-widest text-sm">Client Reviews</h3>
+                    <h4 class="font-serif text-4xl font-bold mt-2">What Our Patients Say</h4>
+                </div>
+                <div class="glass p-6 rounded-2xl flex items-center gap-6 shadow-lg">
+                    <div class="text-center border-r border-slate-200 pr-6">
+                        <p class="text-3xl font-bold">4.6</p>
+                        <div class="flex text-primary text-xs">
+                            <span class="material-symbols-outlined">star</span>
+                            <span class="material-symbols-outlined">star</span>
+                            <span class="material-symbols-outlined">star</span>
+                            <span class="material-symbols-outlined">star</span>
+                            <span class="material-symbols-outlined">star_half</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-bold">31 Reviews</p>
+                        <p class="text-xs text-slate-500">Verified Google Reviews</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="glass p-8 rounded-3xl relative hover:-translate-y-2 transition-transform duration-300 scroll-reveal">
+                    <span class="material-symbols-outlined text-primary/20 text-6xl absolute top-4 right-4">format_quote</span>
+                    <p class="text-slate-600 italic mb-6 relative z-10">"Dr. Baig is truly an artist. The PRP treatments I received here have completely changed my skin texture. Highly professional staff."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-primary/20 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=2070" alt="Sara" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Sara Khan</p>
+                            <p class="text-xs text-slate-500">Skin Rejuvenation</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="glass p-8 rounded-3xl relative hover:-translate-y-2 transition-transform duration-300 scroll-reveal delay-100">
+                    <span class="material-symbols-outlined text-primary/20 text-6xl absolute top-4 right-4">format_quote</span>
+                    <p class="text-slate-600 italic mb-6 relative z-10">"The best aesthetic clinic in Srinagar. Their laser treatment for hair removal is virtually painless and very effective. Five stars!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-primary/20 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974" alt="Ahmed" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Ahmed Wani</p>
+                            <p class="text-xs text-slate-500">Laser Therapy</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="glass p-8 rounded-3xl relative hover:-translate-y-2 transition-transform duration-300 scroll-reveal delay-200">
+                    <span class="material-symbols-outlined text-primary/20 text-6xl absolute top-4 right-4">format_quote</span>
+                    <p class="text-slate-600 italic mb-6 relative z-10">"Professionalism at its peak. Dr. Baig takes time to explain everything. I am very happy with my hair transplant results."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-primary/20 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070" alt="Zahoor" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">Zahoor Bhat</p>
+                            <p class="text-xs text-slate-500">Hair Transplant</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking & Contact -->
+    <section id="contact" class="py-24 bg-background-light">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="glass rounded-3xl overflow-hidden grid lg:grid-cols-2 shadow-2xl scroll-reveal">
+                <!-- Info Side -->
+                <div class="p-12 space-y-8 bg-background-dark text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+                    <h4 class="font-serif text-4xl font-bold relative z-10">Book Your Visit</h4>
+                    <p class="text-slate-400 relative z-10">Fill out the form below or reach out directly to schedule your priority consultation.</p>
+                    
+                    <div class="space-y-6 relative z-10">
+                        <div class="flex gap-4">
+                            <span class="material-symbols-outlined text-primary">location_on</span>
+                            <div>
+                                <p class="font-bold">Address</p>
+                                <p class="text-sm text-slate-400">Alochi Bagh Road, Srinagar, Jammu & Kashmir 190001</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="material-symbols-outlined text-primary">call</span>
+                            <div>
+                                <p class="font-bold">Phone / WhatsApp</p>
+                                <p class="text-sm text-slate-400">+91 99060 00000</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="material-symbols-outlined text-primary">schedule</span>
+                            <div>
+                                <p class="font-bold">Opening Hours</p>
+                                <p class="text-sm text-slate-400">Mon - Sat: 10:00 AM - 7:00 PM</p>
+                                <p class="text-sm text-slate-400">Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Embed -->
+                    <div class="rounded-xl overflow-hidden h-48 border border-primary/20 mt-8 relative z-10">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.514711832263!2d74.79728231521503!3d34.07228098059957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38e18f9b99999999%3A0x0!2sSrinagar!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Form Side -->
+                <div class="p-12 bg-white">
+                    <form id="booking-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Full Name</label>
+                                <input required class="w-full bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent px-4 py-3 outline-none transition-all" placeholder="John Doe" type="text">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Phone Number</label>
+                                <input required class="w-full bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent px-4 py-3 outline-none transition-all" placeholder="+91 00000 00000" type="tel">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Select Treatment</label>
+                            <div class="relative">
+                                <select class="w-full bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent px-4 py-3 appearance-none outline-none transition-all text-slate-600">
+                                    <option>Anti-Aging</option>
+                                    <option>Laser Therapy</option>
+                                    <option>Hair Transplant</option>
+                                    <option>General Dermatology</option>
+                                    <option>Other</option>
+                                </select>
+                                <span class="material-symbols-outlined absolute right-4 top-3 text-slate-400 pointer-events-none">expand_more</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Your Message</label>
+                            <textarea class="w-full bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent px-4 py-3 outline-none transition-all" placeholder="Briefly describe your skin concern..." rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-background-dark font-bold py-4 rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all transform hover:scale-[1.02]">Send Appointment Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/919906000000" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center group animate-bounce-slow">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.017-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <span class="absolute right-full mr-3 bg-white text-slate-900 px-3 py-1 rounded-lg text-xs font-bold shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Chat on WhatsApp</span>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-background-dark text-slate-100 py-16 border-t border-primary/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-3xl">spa</span>
+                        <h2 class="font-serif text-xl font-bold tracking-tight">Dr. Baig's <span class="text-primary">Clinic</span></h2>
+                    </div>
+                    <p class="text-sm text-slate-400">Excellence in aesthetic dermatology and skin care. Your beauty journey starts here.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all transform hover:scale-110">
+                            <span class="material-symbols-outlined text-sm">public</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all transform hover:scale-110">
+                            <span class="material-symbols-outlined text-sm">share</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all transform hover:scale-110">
+                            <span class="material-symbols-outlined text-sm">photo_camera</span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-6 text-primary">Quick Links</h6>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li><a class="hover:text-primary transition-colors" href="#about">About Us</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#treatments">Treatments</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#doctor">The Doctor</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#gallery">Results Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-6 text-primary">Treatments</h6>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">Botox & Fillers</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Laser Hair Removal</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">PRP Therapy</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Chemical Peels</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-6 text-primary">Stay Informed</h6>
+                    <p class="text-sm text-slate-400 mb-4">Subscribe to our newsletter for skincare tips and exclusive offers.</p>
+                    <div class="flex gap-2">
+                        <input class="bg-slate-800 border-none rounded-lg text-sm flex-1 px-4 py-2 focus:ring-1 focus:ring-primary outline-none" type="email" placeholder="Your Email">
+                        <button class="bg-primary text-background-dark p-2 rounded-lg hover:bg-primary-light transition-colors">
+                            <span class="material-symbols-outlined text-sm">send</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+                <p>© 2024 Dr. Baig's Clinic. All rights reserved. Designed for Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
